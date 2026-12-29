@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When a manifest adds up but a record is missing · Cathy Liu</title>
+<meta name="description" content="A sample traceability exercise using 344 public field records and a simulated dispatch manifest.">
+<link rel="stylesheet" href="styles.css">
+<script src="data.js" defer></script><script src="app.js" defer></script>
+</head>
+<body>
+<header><div class="column bar"><span>Cathy Liu</span><a href="#methods">Methods &amp; data ↓</a></div></header>
+<main class="column">
+<article>
+<p class="meta">Sample traceability &nbsp; / &nbsp; 29 December 2026</p>
+<h1>Can a manifest add up and still be missing a record?</h1>
+<p class="dek">One missing entry and one duplicate can cancel each other out, even when you count each label separately.</p>
+<p class="meta">By Cathy Liu &nbsp;·&nbsp; Master of Biotechnology, University of Melbourne</p>
+<p class="intro">I used 344 penguin observations from the Palmer Archipelago to make a mock dispatch manifest. The field team reused some labels across seasons. That makes a useful test for anyone checking a handoff. What happens if one season’s entry replaces another with the same label?</p>
+<section aria-labelledby="compare">
+<h2 id="compare">Check the handoff</h2>
+<p>Start with <strong>N38A1</strong>. The register has three entries under that label. Change the matching rule to see which one is missing.</p>
+<noscript>Enable JavaScript to compare records. The source and method are available below.</noscript>
+<div id="interactive" hidden>
+<div class="controls">
+<label>Match records by<select id="key"><option value="label">Label alone</option><option value="season">Season + label</option></select></label>
+<label>Simulated manifest<select id="scenario"><option value="swap">One entry replaced</option><option value="copy">Exact copy</option></select></label>
+</div>
+<figure>
+<div class="chartTitle"><span>Register rows by match status</span><span>344 rows</span></div>
+<div id="strip" aria-hidden="true"></div>
+<figcaption id="tally"></figcaption>
+</figure>
+<div id="result" aria-live="polite" aria-atomic="true"></div>
+<div class="line"><label for="label">Inspect a label</label><select id="label"></select></div>
+<div id="details" aria-live="polite"></div>
+<div class="download"><button type="button" id="export">Download audit CSV ↓</button><span id="exportNote"></span></div>
+</div>
+</section>
+<section>
+<h2>What the totals miss</h2>
+<p>Of the 190 distinct labels, 76 occur once, 74 occur twice and 40 occur three times. That leaves <strong>268 of 344 records</strong> sharing a label with another row. Reusing a label across seasons makes sense in a seasonal register. The ambiguity appears when someone combines registers and drops the season.</p>
+<p>In the altered copy, dispatch line 79 repeats the entry on line 167. With the season included, one register row has no corresponding entry and another has two. The other 342 rows match individually.</p>
+<p><strong>What this lets the lab do.</strong> A reviewer can take the two flagged records back to the original list, see the dispatch line numbers and ask the sender to reconcile the discrepancy. The export keeps the clean matches for comparison.</p>
+<p><strong>Where Cathy adds value.</strong> At Guangdong Women and Children’s Hospital, I prepared more than 100 blood samples for drug monitoring and pharmacokinetic analysis and kept laboratory records. In vaccine research, I documented analytical results under GMP. Those two jobs inform the question I’d ask at a handoff for a team like Eurofins PSS. Can the next person trace each entry back to a single source record?</p>
+</section>
+<section id="methods">
+<h2>Methods &amp; data</h2>
+<p>Each source row stands for one expected entry. The comparison counts exact matches in both lists, preserving repeated lines. A key with unequal counts gets first priority. Equal counts above one remain ambiguous. A one-to-one match establishes agreement on the selected fields only.</p>
+<p>The field records are real. Both manifests are simulations. The altered copy replaces one line with another, and the exact copy is a control. This exercise makes no claim about sample collection, animal identity, custody or release. It uses no clinical or Eurofins data and has no connection to an internal company system.</p>
+<p class="source">Source data by Kristen Gorman and Palmer Station LTER, distributed under CC0 in <a href="https://github.com/allisonhorst/palmerpenguins/tree/8957207b78d6ccd1b4654a9dd9c9041b657478ab">Horst, Hill &amp; Gorman’s palmerpenguins</a> (revision 8957207). The register preserves file order, starting at 1 after the header. “Label” is the raw <i>Individual ID</i> field and “season” is <i>studyName</i>. Species and island provide context only.</p>
+<p class="links"><a href="https://doi.org/10.1371/journal.pone.0090081">Original study ↗</a><a href="https://raw.githubusercontent.com/allisonhorst/palmerpenguins/8957207b78d6ccd1b4654a9dd9c9041b657478ab/inst/extdata/penguins_raw.csv">Source CSV ↗</a><a href="build.py">Rebuild script</a></p>
+</section>
+</article>
+</main>
+<footer class="column bar"><span>Cathy Liu</span><a href="mailto:cathyliu014@gmail.com">cathyliu014@gmail.com</a></footer>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can a date identify a lab result? · Cathy Liu</title>
+<meta name="description" content="An interactive check on data transfer using 217 public mass calibration records from NIST.">
+<link rel="stylesheet" href="styles.css">
+<script defer src="data.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header><div><a href="#top">Cathy Liu</a><a href="#methods">Methods and data ↓</a></div></header>
+<main id="top">
+<article>
+<p class="meta">Laboratory quality control &nbsp; / &nbsp; December 2026</p>
+<h1>Can a date identify a lab result?</h1>
+<p class="deck">Two readings share a date, a balance and a reference standard. Keeping only the first reading hides a result above the review limit.</p>
+<p class="byline">By Cathy Liu &nbsp;·&nbsp; Master of Biotechnology, University of Melbourne</p>
+<p>A row count can tell you a result is missing. It can’t tell you which one. Here are three ways to import the same 217 calibration records from the US National Institute of Standards and Technology (NIST).</p>
+<noscript>This comparison needs JavaScript. The original data and the reproduction script are linked below.</noscript>
+<section aria-label="Import comparison">
+<fieldset><legend>Simulate the import</legend>
+<div class="tabs">
+<label><input type="radio" name="mode" value="all"><span>Keep all rows</span></label>
+<label><input type="radio" name="mode" value="first" checked><span>First per date</span></label>
+<label><input type="radio" name="mode" value="last"><span>Last per date</span></label>
+</div></fieldset>
+<figure>
+<div id="chart"></div>
+<figcaption><span class="key"><i></i> Retained</span><span class="key"><b>×</b> Omitted</span><span class="key"><em></em> Outside limits</span></figcaption>
+</figure>
+<div aria-live="polite" aria-atomic="true" class="result"><h2 id="headline"></h2><p id="summary"></p></div>
+<p class="fine">The shaded band marks the date selected below. The measurements are real and the import rules are hypothetical. Dashed lines mark three baseline standard deviations either side of the mean. Crossing a line prompts a check, without establishing an error.</p>
+</section>
+<section>
+<h2>Trace a result to its source</h2>
+<p>The file gives dates as fractional years. At the precision reported, 15 dates in the review set occur more than once. Select one to compare the original values with the simulated import.</p>
+<div class="controls"><label for="date">Recorded date</label><select id="date"></select></div>
+<div id="detail" aria-live="polite"></div>
+<p class="fine">Rows count from the first measurement. The file has 25 header lines. Each measurement uses balance 12, standard 41 and design 41.</p>
+<div class="controls"><label for="baseline">Reference set</label><select id="baseline"><option value="99">Before 1985 · 99 rows</option><option value="117">First 117 rows</option></select></div>
+<p id="limits" class="fine" aria-live="polite"></p>
+<a id="download" class="download" download="review.csv">Download reconciliation CSV ↓</a>
+<p class="fine">The export keeps every review row, including any omitted by the selected rule, alongside its file line, measurement, residual spread and review status.</p>
+</section>
+<section>
+<h2>What I’d check at handover</h2>
+<p>Row 154 is easy to miss. Keeping the first or the last reading per date gives the same row count. Only the second approach retains that measurement. I’d ask for the original run identifiers and compare them with the receiving system’s entries before investigating the balance or the reference standards.</p>
+<p>At the Beijing Institute of Biological Products, I worked on analytical method validation and recorded results under GMP procedures. I’ve also worked with batch records and used a laboratory information management system. For a QC technician, the practical point here is being able to tell the next reviewer exactly which record to pull and why.</p>
+</section>
+<section id="methods">
+<h2>Methods and data</h2>
+<p><a href="https://www.itl.nist.gov/div898/handbook/datasets/MASS.DAT">MASS.DAT</a>, supplied by Carroll Croarkin, contains 217 measurements. The check value is a difference between estimates for two reference kilograms. Units follow the <a href="https://www.itl.nist.gov/div898/handbook/mpc/section3/mpc3521.htm">NIST handbook chart</a>. A shared date does not establish that two records are duplicates.</p>
+<p>The handbook’s <a href="https://www.itl.nist.gov/div898/handbook/mpc/section3/mpc3521.r">R script</a> uses the 99 measurements before 1985 for the baseline. The accompanying text describes 117 calibrations. Using the first 117 rows instead changes the limits slightly. Both choices flag rows 154 and 179 in the complete review set.</p>
+<p>The baseline stays intact in every import. For the remaining rows, the first and last options keep one observation per recorded date in file order. The limits use the sample standard deviation of baseline check values. The residual standard deviation in each source row describes a different quantity.</p>
+<p>This independent example uses public measurements. It cannot establish the cause of a flagged result or support a release decision. It contains no company records or procedures. I used AI assistance for implementation and testing.</p>
+<p><a href="reproduce.py" download>Download the reproduction script ↓</a></p>
+</section>
+</article>
+<footer><span>Cathy Liu</span><a href="mailto:cathyliu014@gmail.com">cathyliu014@gmail.com</a></footer>
+</main>
+</body>
+</html>
