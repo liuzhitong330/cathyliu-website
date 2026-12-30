@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which station had the higher average? · Cathy Liu</title>
+<meta name="description" content="Compare two Melbourne air monitors hour by hour and see how missing readings change a public summary of fine particle levels.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+<script defer src="data.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#article">Skip to article</a>
+<header><div class="wrap line"><span>Cathy Liu</span><a href="#source">Methods and data ↓</a></div></header>
+<main id="article" class="wrap">
+<article>
+<p class="muted meta">Independent science communication sample &nbsp;·&nbsp; 29 December 2026</p>
+<h1>Which station had the higher average?</h1>
+<p class="standfirst">Brighton’s fine particle average looked higher than Melbourne CBD’s. Comparing the same nine hours reversed the result.</p>
+<p class="muted">By Cathy Liu &nbsp;·&nbsp; Master of Biotechnology, University of Melbourne</p>
+<p class="lead">On 22 May 2024, the Brighton air monitor reported a reading for every hour. The Melbourne CBD record starts at 3 pm. A reader comparing the two averages could easily miss that the morning appears on only one side.</p>
+<p>The monitors measured fine particles in the air, known as PM2.5. Each bar below shows the average for one hour, in micrograms per cubic metre (µg/m³).</p>
+<noscript><p>For the nine shared hours, Brighton averaged 4.97 µg/m³ and Melbourne CBD averaged 8.32 µg/m³. Enable JavaScript to compare other dates, or <a href="observations.csv">download the readings</a>.</p></noscript>
+<section class="interactive" aria-labelledby="compare">
+<h2 id="compare">Line up the hours</h2>
+<div class="filters">
+<label for="date">Local date
+<select id="date">
+<option value="2024-05-19">19 May 2024</option>
+<option value="2024-05-22" selected>22 May 2024</option>
+<option value="2024-05-24">24 May 2024</option>
+</select></label>
+<fieldset><legend>Include in each average</legend><div class="radios">
+<label><input type="radio" name="mode" value="all" checked>All reported hours</label>
+<label><input type="radio" name="mode" value="matched">Hours in common</label>
+</div></fieldset>
+</div>
+<figure aria-labelledby="chart-caption">
+<div id="chart" aria-hidden="true"></div>
+<figcaption id="chart-caption"><div class="legend"><span><i></i>Included</span><span id="unused"><i></i>Outside shared hours</span><span id="missing"><i></i>No reading</span></div><span id="description" class="sr"></span></figcaption>
+</figure>
+<div id="finding" role="status" aria-live="polite" aria-atomic="true"></div>
+<details>
+<summary>Inspect the 24 hourly records</summary>
+<p class="note">The row numbers refer to the same rows on both station sheets. An em dash means the source cell is empty. Raw values stay visible when you change the comparison.</p>
+<table>
+<caption id="caption"></caption>
+<thead><tr><th scope="col">Local time</th><th scope="col">Brighton</th><th scope="col">Melbourne CBD</th><th scope="col">Row</th></tr></thead>
+<tbody id="readings"></tbody>
+</table>
+</details>
+</section>
+<section class="interactive" aria-labelledby="brief">
+<h2 id="brief">What could we say in public?</h2>
+<p>Changing the audience should change the wording while preserving the facts. Each draft below uses the hours both monitors recorded on the selected date.</p>
+<div class="audience">
+<label for="reader">Draft for</label>
+<select id="reader"><option value="public">Community readers</option><option value="executive">An executive briefing</option><option value="technical">A technical reviewer</option></select>
+</div>
+<div id="copy" aria-live="polite" aria-atomic="true"></div>
+<p class="muted" id="review"></p>
+<button type="button" id="export">Download draft and review notes ↓</button>
+</section>
+<section id="source">
+<h2>Methods and data</h2>
+<p>I chose three dates to show how the wording changes when coverage is partial, complete or absent at one site. These examples cannot tell us how often readings go missing.</p>
+<p>For each station, I averaged the available hourly values, then repeated the calculation using only local timestamps with a value at both sites. Each hour has equal weight. I kept blank cells empty and rounded the means to two decimal places at the end.</p>
+<p>The source is Environment Protection Authority Victoria’s <a href="https://discover.data.vic.gov.au/dataset/epa-air-watch-all-sites-air-quality-hourly-averages-yearly">EPA Air Watch hourly archive</a>, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. I extracted 144 station-hour records from the <a href="https://apps.epa.vic.gov.au/datavic/Data_Vic/AirWatch/2024_All_sites_air_quality_hourly_avg_AIR-I-F-V-VH-O-S1-DB-M2-4-0.xlsx">validated 2024 workbook (64 MiB)</a>. The Brighton_10007 and Melbourne CBD_10239 sheets give local time in column B and PM2.5 in column E, labelled SBPM25.</p>
+<p>The workbook does not identify the reason for each gap or give uncertainty estimates for individual readings. These descriptive comparisons cannot establish a cause, a person’s exposure or a difference across whole suburbs.</p>
+<p>This independent example uses historical observations. It has no EPA endorsement and offers no health advice. For current conditions, visit <a href="https://www.epa.vic.gov.au/check-air-and-water-quality">EPA Victoria</a>. I used AI assistance for the analysis, writing and implementation.</p>
+<div class="downloads"><a href="observations.csv" download>Hourly records (CSV) ↓</a><a href="build.py" download>Extraction script (Python) ↓</a><a href="README.md">Reproduction notes</a></div>
+</section>
+</article>
+</main>
+<footer><div class="wrap line"><span>Cathy Liu</span><a href="#article">Back to the article ↑</a></div></footer>
+</body>
+</html>
