@@ -1,0 +1,68 @@
+:root { --ink:#1a1a1a; --muted:#555; --rule:#ddd; --accent:#1f7a8c; --link:#156271; }
+* { box-sizing:border-box }
+body { margin:0; padding:0 1rem; color:var(--ink); background:#fff; font-family:Georgia, "Times New Roman", serif; font-size:18px; line-height:1.65 }
+.page { max-width:680px; margin:0 auto; padding:3rem 0 5rem }
+h1 { margin:0 0 .4rem; font-size:1.5rem; line-height:1.25 }
+h2 { margin:2.4rem 0 .5rem; font-size:1.1rem; line-height:1.3 }
+h3 { margin:1.5rem 0 .35rem; font-size:1.05rem }
+p { margin:0 0 1rem }
+a { color:inherit; text-underline-offset:3px }
+a:hover,summary:hover { color:var(--link) }
+.byline,.section-nav,.caption,button,.panel,figure,.files,footer { font: .9rem/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif }
+.byline,.section-nav { margin-bottom:2.4rem; color:var(--muted) }
+.section-nav,.files,footer { display:flex; flex-wrap:wrap; gap:.65rem 1.25rem; font-size:.875rem }
+.section-nav a { text-decoration:none }
+.section-nav a:hover { text-decoration:underline }
+hr,footer { border:0; border-top:1px solid var(--rule); margin:2.4rem 0 }
+footer { justify-content:space-between; padding-top:1rem; color:var(--muted) }
+.experiment { border-left:3px solid #1a1a1a; padding-left:1.05rem; margin:1rem 0 }
+.caption,figcaption { font-size:.875rem; color:var(--muted); margin-top:.75rem }
+.panel { background:#fcfcfc; border:1px solid var(--rule); padding:1.25rem; margin-top:1rem }
+.controls,.metric-row { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,3fr); gap:1rem }
+label { color:var(--muted); display:block; min-width:0 }
+select,button,input,summary { cursor:pointer }
+select { display:block; color:var(--ink); background:white; width:100%; margin-top:.3rem; border:1px solid #aaa; padding:8px 5px; min-height:44px; font:inherit }
+:focus-visible { outline:2px solid var(--accent); outline-offset:3px }
+#result { margin:1.35rem 0 .5rem; font: bold 1.15rem/1.4 Georgia,serif }
+.metric-row { grid-template-columns:repeat(3,1fr); margin:1.1rem 0 1.4rem; color:var(--muted); font-size:.85rem }
+.metric-row strong { display:block; font-size:1.4rem; line-height:1.35; color:var(--ink) }
+.metric-row div:last-child strong { color:var(--link) }
+table { width:100%; border-collapse:collapse; table-layout:fixed; font-variant-numeric:tabular-nums; line-height:1.35; font-size:.875rem }
+caption { text-align:left; font-weight:600; margin-bottom:.5rem }
+th,td { text-align:left; padding:8px 2px; border-bottom:1px solid var(--rule) }
+th { font-weight:500 }
+.profile th:first-child { width:18% }
+.run { display:flex; align-items:center; gap:3px; font-variant-numeric:tabular-nums }
+.run b { font-weight:500; display:block; width:1.1rem }
+.run i { width:12%; max-width:14px; height:10px; background:#737373 }
+td:last-child i { background:var(--accent) }
+#interpretation { margin-top:1rem }
+summary { padding:.65rem 0; color:var(--link); text-decoration:underline; text-underline-offset:3px }
+details p,.entry { overflow-wrap:anywhere }
+.filter { display:flex; align-items:center; gap:.4rem; min-height:44px }
+input { accent-color:var(--accent); width:18px; height:18px }
+.entry { border-top:1px solid var(--rule); padding:.6rem 0 }
+.entry span { color:var(--muted); display:block; font-size:.825rem }
+code { font-size:.85rem; overflow-wrap:anywhere }
+#trace { margin-bottom:1.2rem }
+button { border:0; padding:10px 14px; min-height:44px; background:var(--link); color:white }
+button:hover { background:#154955 }
+figure { margin:1.35rem 0 }
+figure p { display:flex; justify-content:space-between; gap:.5rem; margin-bottom:.4rem }
+figure strong { white-space:nowrap }
+.marks { display:grid; grid-template-columns:repeat(51,minmax(0,1fr)); gap:3px; margin-bottom:1rem }
+.marks span { height:24px; background:#ddd }
+.marks .shared { background:var(--accent) }
+@media(max-width:580px){
+.page { padding:1.75rem 0 2rem }
+.controls { grid-template-columns:100% }
+.panel { padding:.8rem }
+.section-nav,.files { gap:.5rem .9rem }
+.metric-row { gap:.35rem; font-size:.8rem }
+.profile { font-size:.8rem }
+.profile th:first-child { width:19% }
+.run { gap:2px }
+.run b { width:.85rem }
+.marks { gap:2px }
+select { font-size:16px }
+}

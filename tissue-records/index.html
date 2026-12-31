@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exploratory Analyses Inspired by the Alfred Cancer Trials Team · Cathy Liu</title>
+<meta name="description" content="Two lists of 16 pathology image fields can have no identifiers in common. Compare a fictional request with public archive records and inspect each discrepancy.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+<script src="data.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<main class="page">
+<h1>Exploratory Analyses Inspired by the Alfred Cancer Trials Team</h1>
+<div class="byline">Cathy Liu · Master of Biotechnology, University of Melbourne<br>
+Prepared for Medical Oncology · The Alfred, Melbourne<br>
+Independent work sample · 31 December 2026</div>
+<nav class="section-nav" aria-label="Article sections"><a href="#motivation">Question</a><a href="#a1">Check a list</a><a href="#a2">Compare groups</a><a href="#relevance">Relevance</a></nav>
+<section id="motivation">
+<p>A coordinator asks for 16 pathology image records and gets 16 back. How much does that tell us? In one example below, the two lists have no identifiers in common.</p>
+<p>I built this check to explore a records question relevant to <a href="https://www.alfredhealth.org.au/research/research-areas/medical-oncology-research/medical-oncology-clinical-trials">Alfred Cancer Trials</a>. When pathology and a trial team compare lists, which detail would help them resolve a discrepancy?</p>
+<h2>How it works</h2>
+<div class="experiment">The identifiers and stain labels come from a <a href="https://zenodo.org/records/21797920">public breast cancer image archive</a>. I invented the requests and replies. Each record describes one photographed field of view. A slide can contain many fields.</div>
+<p>Choose an example, then try a different reply. The check compares the full archive group, field identifier and stain label together. Each requested entry can match only once.</p>
+</section>
+<hr>
+<section id="a1">
+<h2>Analysis 1 · Did the requested records come back?</h2>
+<noscript><p>Enable JavaScript for the comparison. You can also inspect the <a href="fields.csv">field list</a> and <a href="README.md">worked example</a>.</p></noscript>
+<div class="panel">
+<div class="controls">
+<label>Illustrative request<select id="request"><option value="2R5P">2R5P · 16 fields</option><option value="E5VP">E5VP · 10 fields</option></select></label>
+<label>Illustrative reply<select id="reply"><option value="swap">Other group, same total</option><option value="repeat">One ID repeated</option><option value="missing">One entry omitted</option><option value="reverse">Same IDs, reverse order</option></select></label>
+</div>
+<div id="result" role="status" aria-live="polite" aria-atomic="true"></div>
+<div class="metric-row">
+<div><strong id="nExpected"></strong>Requested</div><div><strong id="nReceived"></strong>Returned</div><div><strong id="nMatch"></strong>Exact matches</div>
+</div>
+<table class="profile">
+<caption>Field counts by stain</caption>
+<thead><tr><th scope="col">Stain</th><th scope="col">Request</th><th scope="col">Reply</th><th scope="col">Exact matches</th></tr></thead>
+<tbody id="chart"></tbody>
+</table>
+<p id="interpretation"></p>
+<details><summary>Inspect the full identifiers and source rows</summary>
+<p id="aliases"></p>
+<label class="filter"><input type="checkbox" id="exceptions" checked> Show discrepancies only</label>
+<p id="tally"></p>
+<div id="trace"></div>
+<p>Row numbers refer to patch_manifest.csv, with the header counted as row 1. The same source row appears twice in the simulated duplicate reply.</p>
+</details>
+</div>
+<p class="caption">Source: Carlos Farkas, TumorQuantAI, version 1.0. Four-character labels abbreviate public group aliases. All comparisons use the complete identifiers.</p>
+<h3>What this lets the lab do</h3>
+<p id="question"></p>
+<button id="export" type="button">Download the review note and row list ↓</button>
+<h3>Where Cathy adds value</h3>
+<p>I kept both lists in the review note. A colleague can check the original line numbers, including a repeated entry, without taking my conclusion on trust.</p>
+</section>
+<hr>
+<section id="a2">
+<h2>Analysis 2 · How often do counts coincide?</h2>
+<p>The archive contains 1,901 image fields in 51 groups. I compared each group with the other 50, first by total size, then by the number of fields under each of the five stain labels.</p>
+<figure>
+<div id="coverage"></div>
+<figcaption>Groups with at least one other group sharing the same counts. Each small mark represents one of 51 archive groups, in the same order on both lines.</figcaption>
+</figure>
+<p>The second check narrows the list, but eight groups still share an entire count profile. Try the 10-field example above. Both groups contain two fields under every stain label. Their identifiers are different throughout.</p>
+<p>These figures describe the structure of one archive. They say nothing about the frequency of errors in a hospital.</p>
+</section>
+<hr>
+<section id="relevance">
+<h2>Why this matters for the lab</h2>
+<p>The <a href="https://careers.alfredhealth.org.au/job/N4QBB/BV9J8M6W7/medical-scientist">Medical Scientist role</a> involves maintaining tissue request records and resolving queries between Anatomical Pathology and trial coordinators. A useful query gives both sides the same reference, states what differs and leaves the original records intact.</p>
+<h2>What I would bring</h2>
+<p>My research included tissue sectioning and immunostaining. I have also used a laboratory information management system to work with sample records. I would bring that attention to the link between a sample and its documentation to the trial team.</p>
+<h2>Methods note</h2>
+<p>I counted unique field aliases in the public manifest and checked all 254 published group and stain totals. For the comparison across groups, an unlisted combination contributes zero <em>archived fields</em>. Lack of an image says nothing about a test result.</p>
+<p>These are processed metadata. I used no images, patient identifiers, local trial records or diagnostic results. A matching list cannot confirm identity or availability of physical tissue. This independent exercise has no hospital endorsement or clinical use. I used AI assistance with the analysis, writing and code.</p>
+<p class="caption">Adapted from Carlos Farkas, <a href="https://doi.org/10.5281/zenodo.21797920">TumorQuantAI breast cancer immunohistochemistry patch dataset</a>, 2026, version 1.0, under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. I extracted 52 field records, summarised all 51 groups and constructed the example replies.</p>
+<nav class="files" aria-label="Reproduction files"><a href="fields.csv" download>Field records (CSV)</a><a href="groups.csv" download>All groups (CSV)</a><a href="build.py" download>Extraction script</a><a href="README.md">Reproduction notes</a></nav>
+</section>
+<footer>Cathy Liu · Independent work sample <a href="#motivation">Return to the question ↑</a></footer>
+</main>
+</body>
+</html>
